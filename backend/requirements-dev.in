@@ -1,0 +1,8 @@
+-r requirements.in
+
+# Test and development tooling
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+playwright

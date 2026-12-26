@@ -1,0 +1,15 @@
+# Runtime dependencies (direct). Exact versions are captured in requirements.lock.
+fastapi[standard]
+uvicorn[standard]
+sqlalchemy
+alembic
+pydantic-settings
+python-dotenv
+pysnmp
+httpx
+openpyxl
+pwdlib[argon2]
+apscheduler
+pyyaml
+tzdata
+cryptography

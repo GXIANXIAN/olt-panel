@@ -1,0 +1,47 @@
+# Python
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Tool caches and temporary files
+.pip-cache/
+.tmp/
+.tmp-install/
+.acl-reports/
+.tools/
+.agents/
+.playwright-browsers/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.pnpm-store/
+
+# Runtime data and secrets
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.log
+backups/
+exports/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/

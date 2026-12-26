@@ -1,0 +1,22 @@
+[project]
+name = "ma5608t-panel"
+version = "0.1.0"
+description = "Huawei MA5608T read-only SNMP monitoring panel"
+requires-python = ">=3.12"
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

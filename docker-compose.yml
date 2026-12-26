@@ -1,0 +1,62 @@
+services:
+  panel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_REGISTRY: "${PANEL_BASE_REGISTRY:-docker.io/library}"
+    image: olt-panel:1.0.0
+    container_name: olt-panel
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      # Safe default: loopback only. Set PANEL_BIND_IP to a LAN address or put
+      # an HTTPS reverse proxy in front; never expose this panel to the Internet.
+      - "${PANEL_BIND_IP:-127.0.0.1}:8000:8000"
+    user: "${PANEL_UID:-1000}:${PANEL_GID:-1000}"
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      HOME: /app/data
+      PANEL_DATA_DIR: /app/data
+      PANEL_ENVIRONMENT: production
+      PANEL_MODE: snmp
+      PANEL_OLT_HOST: "${PANEL_OLT_HOST:-192.0.2.10}"
+      PANEL_OLT_NAME: "${PANEL_OLT_NAME:-MA5608T}"
+      PANEL_OLT_SNMP_PORT: "${PANEL_OLT_SNMP_PORT:-161}"
+      PANEL_POLL_INTERVAL_SECONDS: "15"
+      PANEL_POLLING_ENABLED: "true"
+      # Secure default for a fresh open-source deployment. Enable explicitly
+      # only after reading docs/INSTALL.md and configuring the RW community.
+      PANEL_ONU_WRITE_ENABLED: "${PANEL_ONU_WRITE_ENABLED:-false}"
+      PANEL_COOKIE_SECURE: "${PANEL_COOKIE_SECURE:-false}"
+      PANEL_SNMP_TIMEOUT_SECONDS: "2.0"
+      PANEL_SNMP_RETRIES: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+    volumes:
+      - ./data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
